@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayı Tahmin Oyunu</title>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: Arial, sans-serif;
+      padding: 28px;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+      }
+
+    input {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 2px 4px;
+      border-radius: 5px;
+      }
+
+    input::placeholder {
+      color: #ffffff;
+      }
+
+    .btn-tahmin {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 2px 5px;
+      border-radius: 5px;
+      } 
+      
+  </style>
+</head>
+<body>
+
+  <h1>Sayı Tahmin Oyunu</h1>
+  <input type="number" id="tahminGiris" placeholder="1 - 100 arası sayı">
+  <button id="tahminBtn" class="btn-tahmin">Tahmin Et</button>
+  <p id="sonucMetni">Bir sayı gir ve Tahmin Et'e bas.</p>
+  <script>
+  let tutulanSayi = Math.floor(Math.random() * 100) + 1;
+
+    const giris = document.getElementById("tahminGiris");
+    const button = document.getElementById("tahminBtn");
+    const sonuc = document.getElementById("sonucMetni");
+
+    button.addEventListener("click" ,function () {
+      const tahmin = Number(giris.value);
+
+      if (tahmin === tutulanSayi) {
+        sonuc.textContent = "Tebrikler!Doğru sayıyı buldun: Şimdi yeni bir sayı tut." + tutulanSayi;
+        tutulanSayi = Math.floor(Math.random() * 100) + 1;
+        } else if (tahmin < tutulanSayi) {
+        sonuc.textContent = "Daha BÜYÜK bir sayı dene!";
+        } else if (tahmin > tutulanSayi) {
+        sonuc.textContent = "Daha KÜÇÜK bir sayı dene!";
+        }
+      
+      giris.value = "";
+      
+      });
+    </script>
+  
+</body>
+</html>
